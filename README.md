@@ -20,7 +20,7 @@ This repository is the guide to that server: what it offers and how to connect e
 
 ## What every answer carries
 
-A number does not come alone. With each figure the server sends:
+A number does not come alone. With the figures of a dataset or of a territory the server sends:
 
 - its **unit** (`unit`, on each column of a dataset and on each figure of a territory);
 - its **period**: the period of the dataset, the year, quarter or month of each row and, when a year is not complete, how much of it there is (`quarters`, or `coverage` on the figures of a territory);
@@ -111,7 +111,7 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
 ```
 <!-- END GENERATED: example -->
 
-`get_territory` and `compare_territories` return the same things figure by figure: each one has its `value`, `unit`, `period`, `territory`, `source` (with `name`, `url` and `license`) and `as_of`.
+`get_territory` and `compare_territories` return the same things figure by figure: each one has its `value`, `unit`, `period`, `territory`, `source` (with `name`, `url` and `license`) and `as_of`. A finding carries each of its figures with its unit, the datasets they come from and what the finding does not say.
 
 ## Datasets
 
@@ -341,6 +341,8 @@ With the Devin CLI, which reads the same files:
 devin mcp add evoost-data https://data.evoost.ai/mcp
 ```
 
+That saves it for you in the current project (`.devin/mcp_config.local.json`); `-s user` and `-s project` write to the two files above.
+
 The "Customize" page of the application, under "MCPs", lists the servers it has loaded.
 
 Documentation: [Devin Local customizations](https://docs.devin.ai/desktop/devin-local/customizations) and [MCP configuration](https://docs.devin.ai/cli/extensibility/mcp/configuration).
@@ -364,7 +366,7 @@ A client that only starts local servers over stdio cannot use this address direc
 
 ## What you can ask
 
-Each of these was asked of the server with real tool calls on 6 December 2026 and came back with a figure and its source. The second column is the path that answered it.
+Each of these was put to the server with real tool calls on 6 December 2026, and the server answered it. The second column is the path that gave the answer.
 
 | Question | How the server answers it |
 |---|---|
@@ -444,9 +446,9 @@ This repository also carries a [`server.json`](server.json) for the official MCP
 
 eVoost's own texts and derived data are published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): they can be used, commercially too, by citing the source. This guide is under the same licence ([`LICENSE`](LICENSE)).
 
-Each source keeps its own conditions. They are stated on every dataset, and they come with every answer in `license` and `license_url`. The source data and the thresholds belong to the bodies named there; the calculations on top of them are eVoost's own. None of those bodies takes part in the portal, sponsors it or endorses it.
+Each source keeps its own conditions. They are stated on every dataset and come with its figures in `license`; `query`, `describe_dataset` and `cite` add the link to them in `license_url`. The source data and the thresholds belong to the bodies named there; the calculations on top of them are eVoost's own. None of those bodies takes part in the portal, sponsors it or endorses it.
 
-To cite, quote the figure with its unit, its period and its source. The `cite` tool returns the citation line of a dataset in Spanish and English, with the attribution its publisher requires, its licence and the link to the original; the page of each dataset carries the same line.
+To cite, quote the figure with its unit, its period and its source. The `cite` tool returns the citation line of a dataset in Spanish and English, with the attribution its publisher requires, its licence and the link to the original. The page of each dataset carries the citation ready.
 
 ## Privacy
 
