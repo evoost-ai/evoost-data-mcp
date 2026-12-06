@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "evoost-data": {
+      "url": "https://data.evoost.ai/mcp"
+    }
+  }
+}

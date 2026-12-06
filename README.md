@@ -1,0 +1,508 @@
+# eVoost Data MCP server
+
+[eVoost Data](https://data.evoost.ai) is the open data portal of eVoost AI: official housing statistics and the indicators computed from them, with the source on every number. Its MCP server lets an AI assistant list the datasets, look up a place, query the rows and quote each figure with where it comes from. The server is remote, read-only and free, with no key and no sign-up. Coverage today is Spain, the Emirate of Abu Dhabi and Romania.
+
+```
+https://data.evoost.ai/mcp
+```
+
+This repository is the guide to that server: what it offers and how to connect each client. It does not contain the server's code.
+
+- [What every answer carries](#what-every-answer-carries)
+- [Datasets](#datasets), [tools](#tools) and [findings](#findings)
+- [How to connect](#how-to-connect)
+- [What you can ask](#what-you-can-ask)
+- [Try it without an assistant](#try-it-without-an-assistant)
+- [Technical details](#technical-details)
+- [Licence and citation](#licence-and-citation), [privacy](#privacy) and [where to report an error](#where-to-report-an-error)
+- [What it is not](#what-it-is-not)
+- [En español](#en-español)
+
+## What every answer carries
+
+A number does not come alone. With each figure the server sends:
+
+- its **unit** (`unit`, on each column of a dataset and on each figure of a territory);
+- its **period**: the period of the dataset, the year, quarter or month of each row and, when a year is not complete, how much of it there is (`quarters`, or `coverage` on the figures of a territory);
+- its **territory**, as an id of the form `country:scheme:code` (`ES:ine:47186` is the municipality of Valladolid in the code list of Spain's statistics institute) and a name;
+- its **source**: the body that publishes it (`name`), the table or file it was read from (`origin`) and the link to it (`url`);
+- **when it was taken** from the source (`retrieved`, or `as_of` on the figures of a territory), when the source last updated it (`source_updated`) and how it was compared with the original (`checked`);
+- its **licence** (`license`, `license_url`) and the attribution its publisher asks for (`attribution`).
+
+This is a real answer of the `query` tool: the latest two years of appraised home value in Valladolid. Nothing is cut except the Spanish half of each bilingual text.
+
+<!-- BEGIN GENERATED: example -->
+The request:
+
+```json
+{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "query", "arguments": {"dataset": "es-appraised-value-municipalities", "where": [{"column": "territory", "op": "eq", "value": "ES:ine:47186"}], "columns": ["territory", "name", "year", "value_eur_m2", "quarters"], "order_by": "year", "order": "desc", "limit": 2}}}
+```
+
+The answer starts with one line of text, «2 of 22 rows from es-appraised-value-municipalities (Ministerio de Vivienda y Agenda Urbana (MIVAU)).», and then carries this:
+
+```json
+{
+  "dataset": {
+    "id": "es-appraised-value-municipalities",
+    "title": {"en": "Appraised home value by municipality, 2005–2026"},
+    "version": "1.0.0",
+    "source": {
+      "id": "es_mivau",
+      "name": "Ministerio de Vivienda y Agenda Urbana (MIVAU)",
+      "origin": {"en": "Appraised value of free-market homes by municipality (quarterly file 35103500.XLS)"},
+      "url": "https://www.mivau.gob.es/el-ministerio/observatorios-y-estadisticas/estadisticas/valor-tasado-vivienda",
+      "license": {"en": "Reuse authorised citing the source (MIVAU legal notice)"},
+      "license_url": "https://www.mivau.gob.es/ministerio/aviso-legal",
+      "attribution": {"en": "Data source: Ministerio de Vivienda y Agenda Urbana (Spain)"}
+    },
+    "period": {"en": "2005–2026 (2026: Q1–Q2)"},
+    "retrieved": "2026-10-04",
+    "source_updated": "2026-09-17",
+    "checked": {"en": "Every value against the ministry's live file on 2026-11-30: 6,223 identical. In six cells of Q2 2013 the file carries the number 15 where there is no representative value; they are treated as no data"}
+  },
+  "columns": [
+    {
+      "name": "territory",
+      "type": "territory",
+      "label": {"en": "Territory"}
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "label": {"en": "Municipality"}
+    },
+    {
+      "name": "year",
+      "type": "year",
+      "label": {"en": "Year"}
+    },
+    {
+      "name": "value_eur_m2",
+      "type": "number",
+      "unit": "EUR/m²",
+      "label": {"en": "Appraised value"}
+    },
+    {
+      "name": "quarters",
+      "type": "integer",
+      "label": {"en": "Quarters with data"}
+    }
+  ],
+  "total": 22,
+  "offset": 0,
+  "returned": 2,
+  "rows": [
+    {
+      "territory": "ES:ine:47186",
+      "name": "Valladolid",
+      "year": 2026,
+      "value_eur_m2": 1896.2,
+      "quarters": 2
+    },
+    {
+      "territory": "ES:ine:47186",
+      "name": "Valladolid",
+      "year": 2025,
+      "value_eur_m2": 1694.6,
+      "quarters": 4
+    }
+  ]
+}
+```
+<!-- END GENERATED: example -->
+
+`get_territory` and `compare_territories` return the same things figure by figure: each one has its `value`, `unit`, `period`, `territory`, `source` (with `name`, `url` and `license`) and `as_of`.
+
+## Datasets
+
+<!-- BEGIN GENERATED: datasets -->
+21 datasets, read from [`https://data.evoost.ai/api/v1/datasets`](https://data.evoost.ai/api/v1/datasets).
+
+| Dataset | Title | Source | Period | Grain | Countries |
+|---|---|---|---|---|---|
+| [`es-quorum-affordability-index`](https://data.evoost.ai/en/datasets/es-quorum-affordability-index) | Quórum housing affordability index, 306 municipalities | eVoost AI | 2026 (inputs dated 2024 to 2026) | a municipality | Spain |
+| [`es-appraised-value-municipalities`](https://data.evoost.ai/en/datasets/es-appraised-value-municipalities) | Appraised home value by municipality, 2005–2026 | Ministerio de Vivienda y Agenda Urbana (MIVAU) | 2005–2026 (2026: Q1–Q2) | a municipality and a year | Spain |
+| [`es-residential-construction-cost`](https://data.evoost.ai/en/datasets/es-residential-construction-cost) | Construction cost of residential buildings, Spain, 2005–2026 | Eurostat | 2005–2026 (2026: Q1–Q2) | a country and a year | Spain |
+| [`es-home-sales-new-existing`](https://data.evoost.ai/en/datasets/es-home-sales-new-existing) | Sales of new and existing homes, Spain, 2007–2026 | Instituto Nacional de Estadística (INE) | 2007–2026 (2026: January to August) | a country and a year | Spain |
+| [`es-fixed-mortgage-rate`](https://data.evoost.ai/en/datasets/es-fixed-mortgage-rate) | Average fixed rate on home mortgages, Spain, 2009–2026 | Instituto Nacional de Estadística (INE) | January 2009 – August 2026 | a country and a month | Spain |
+| [`es-house-price-index`](https://data.evoost.ai/en/datasets/es-house-price-index) | House price index, new and existing homes, Spain, 2007–2025 | Instituto Nacional de Estadística (INE) | 2007–2025 | a country and a year | Spain |
+| [`es-house-price-index-quarterly`](https://data.evoost.ai/en/datasets/es-house-price-index-quarterly) | House price index by quarter and region, Spain, 2007–2026 | Instituto Nacional de Estadística (INE) | first quarter of 2007 to third quarter of 2026 | a territory and a quarter | Spain |
+| [`es-households-by-size`](https://data.evoost.ai/en/datasets/es-households-by-size) | Households by size, Spain, 2021–2026 | Instituto Nacional de Estadística (INE) | 1 January 2021 – 1 October 2026 | a country and a quarter | Spain |
+| [`es-household-projection-by-size`](https://data.evoost.ai/en/datasets/es-household-projection-by-size) | Household projection by size, Spain, 2026–2041 | Instituto Nacional de Estadística (INE) | 2026–2041 | a country and a year | Spain |
+| [`es-household-tenure-by-age`](https://data.evoost.ai/en/datasets/es-household-tenure-by-age) | Households that own or rent their home, by age, Spain, 2004–2025 | Instituto Nacional de Estadística (INE) | 2004–2025 | a country and a year | Spain |
+| [`es-urban-land-price`](https://data.evoost.ai/en/datasets/es-urban-land-price) | Price of urban land, Spain, 2004–2026 | Ministerio de Vivienda y Agenda Urbana (MIVAU) | 2004–2026 (2026: Q1–Q2) | a territory (country, region or province) and a year | Spain |
+| [`es-catalonia-signed-rent-municipalities`](https://data.evoost.ai/en/datasets/es-catalonia-signed-rent-municipalities) | Signed rent in Catalonia by municipality, 2005–2026 | Generalitat de Catalunya. Departament de Territori, Habitatge i Transició Ecològica | 2005–2026 for Catalonia and its provinces; 2007–2026 for municipalities (2026: January–June) | a territory (Catalonia, province or municipality) and a year | Spain |
+| [`es-balearic-islands-planned-homes-municipalities`](https://data.evoost.ai/en/datasets/es-balearic-islands-planned-homes-municipalities) | Homes planned in development land, by municipality: Balearic Islands | Ministerio de Vivienda y Agenda Urbana (MIVAU) | Release of 26 November 2026. Each municipality's information reaches the day in its row: between December 2017 and December 2025 | a territory (province or municipality) | Spain |
+| [`es-balearic-islands-population-municipalities`](https://data.evoost.ai/en/datasets/es-balearic-islands-population-municipalities) | Official population by municipality, Balearic Islands, 2021–2025 | Instituto Nacional de Estadística (INE) | 1 January 2021 – 1 January 2025 | a territory (province or municipality) and a year | Spain |
+| [`es-balearic-islands-strategic-residential-projects`](https://data.evoost.ai/en/datasets/es-balearic-islands-strategic-residential-projects) | Strategic residential projects: homes each one provides for, Balearic Islands | Observatori de l'Habitatge de les Illes Balears (OHIB). Govern de les Illes Balears | Data updated by the observatory in 2026, read on 3 December 2026 | a project | Spain |
+| [`ae-abu-dhabi-residential-completions`](https://data.evoost.ai/en/datasets/ae-abu-dhabi-residential-completions) | Residential units completed in the Emirate of Abu Dhabi, by quarter, 2022–2026 | Statistics Centre - Abu Dhabi (SCAD) | Q1 2022 to Q2 2026 | the emirate and a quarter | United Arab Emirates |
+| [`ae-abu-dhabi-population`](https://data.evoost.ai/en/datasets/ae-abu-dhabi-population) | Population of the Emirate of Abu Dhabi, 1960–2025 | Statistics Centre - Abu Dhabi (SCAD) | 1960–2025 (the regions, from 2006) | the emirate and a year | United Arab Emirates |
+| [`ae-abu-dhabi-population-projection`](https://data.evoost.ai/en/datasets/ae-abu-dhabi-population-projection) | Population projection for the Emirate of Abu Dhabi, 2024–2040 | Statistics Centre - Abu Dhabi (SCAD) | 2024, 2025, 2030, 2035 and 2040 | the emirate and a year | United Arab Emirates |
+| [`ae-abu-dhabi-land-and-buildings`](https://data.evoost.ai/en/datasets/ae-abu-dhabi-land-and-buildings) | Plots of land, buildings and units in the Emirate of Abu Dhabi, by quarter, 2026 | Statistics Centre - Abu Dhabi (SCAD) | Q1 and Q2 2026 | the emirate and a quarter | United Arab Emirates |
+| [`ro-homes-completed-by-county`](https://data.evoost.ai/en/datasets/ro-homes-completed-by-county) | Homes completed in Romania, by county, 1990–2025 | Institutul Național de Statistică (INS) | 1990–2025 (the counties, from 1994) | a territory (the country, a county or the Municipality of Bucharest) and a year | Romania |
+| [`ro-resident-population-by-county`](https://data.evoost.ai/en/datasets/ro-resident-population-by-county) | Resident population of Romania, by county, 2003–2026 | Institutul Național de Statistică (INS) | 2003–2026 (the counties, from 2012) | a territory (the country, a county or the Municipality of Bucharest) and a year | Romania |
+<!-- END GENERATED: datasets -->
+
+Each id links to the page of the dataset, with its columns, its source, what was checked and the file to download.
+
+## Tools
+
+<!-- BEGIN GENERATED: tools -->
+10 tools, read from `tools/list`. The descriptions are the server's own. Every one is annotated as read-only (`readOnlyHint: true`).
+
+| Tool | What it does |
+|---|---|
+| `list_countries` | Countries covered by eVoost Data, with their currency, territorial levels, official code lists (schemes) and how many datasets and territories each has. Call it first to learn what coverage exists. |
+| `list_datasets` | The public datasets, optionally for one country or topic (affordability, prices, costs, sales, financing, households, land, supply, population). Returns id, title, description, period, source and licence. Use describe_dataset for the columns. |
+| `describe_dataset` | Everything about one dataset: columns with types and units, source and origin table, licence, period, coverage, when it was retrieved, how it was checked against the source, download links and how to cite it. |
+| `query` | Rows of a dataset filtered on its declared columns (no SQL). Operators: eq, ne, gt, gte, lt, lte, in, contains. Returns at most 1000 rows per call with the total, plus the source, licence and check of the dataset. Example: dataset es-appraised-value-municipalities, where [{column: "territory", op: "eq", value: "ES:ine:28079"}, {column: "year", op: "gte", value: 2020}]. |
+| `find_territory` | Looks up territories (municipalities, provinces, regions, countries) by name, ignoring accents and case, and returns their ids. Always call it before get_territory or compare_territories when you only have a name. |
+| `get_territory` | The latest figure of every measure in every dataset that covers a territory. Each figure carries its unit, period, source, licence and the date it was retrieved, and `coverage` when its period is not complete (a year with quarters: 2 is half a year). Quote those with the number. A territory can be a municipality, a province, a region or a country. |
+| `compare_territories` | The latest value of one measure for several territories of the same dataset, sorted from highest to lowest, each with its source. Only compares what the same dataset measures the same way. |
+| `get_definition` | The definitions and thresholds behind the indicators of a country (who the person is, which flat, which mortgage, the effort limits), each with the official source that sets it. A threshold applies only in its own country. |
+| `cite` | The citation line of a dataset in Spanish and English, with the attribution its publisher requires, its licence and the link to the original. Use it whenever you quote a figure. |
+| `list_findings` | Findings published by eVoost Data, newest first: one sentence each, in Spanish and English, with the day it was published (`published`) and the last day it changed (`updated`), every figure behind it, the datasets it uses and what it does not say. The figures are recomputed from the datasets on every call. |
+<!-- END GENERATED: tools -->
+
+The server's own instructions to a model are short: start with `list_countries` and `list_datasets`, use `find_territory` to turn a place name into an id before `get_territory` or `compare_territories`, quote every figure with its unit, period and source, and call `cite` for the citation line.
+
+## Findings
+
+<!-- BEGIN GENERATED: findings -->
+12 findings published. Each one, with its chart, how to read it and what it does not say, is at [data.evoost.ai/en/findings](https://data.evoost.ai/en/findings); the same list comes from the `list_findings` tool and from [`https://data.evoost.ai/api/v1/findings`](https://data.evoost.ai/api/v1/findings).
+<!-- END GENERATED: findings -->
+
+## How to connect
+
+Every client needs the same three facts: the address is `https://data.evoost.ai/mcp`, the transport is Streamable HTTP and there is nothing to sign in to. What changes is where each one keeps them. The steps below were checked against each client's own documentation on 6 December 2026; the link under each one goes to the page they come from. The Claude Code, Gemini CLI and Codex commands were also run, and the first two reported the server as connected. Ready files are in [`examples/`](examples/).
+
+### Claude (web and desktop)
+
+Claude adds a remote server as a custom connector. It belongs to your account, so one connector serves the web and the desktop app.
+
+1. Open [Customize > Connectors](https://claude.ai/customize/connectors).
+2. Click "+ Add", then "Add custom connector".
+3. Enter `https://data.evoost.ai/mcp` and click "Continue".
+4. Check the name Claude filled in.
+5. Under "Sign-in method", choose "No sign-in".
+6. Click "Add".
+
+To use it in a conversation, open the "+" button of the chat box, then "Connectors". On Team and Enterprise plans an Owner adds the connector first, in Organization settings > Connectors ("Add", then "Custom", then "Web"), and each member connects from Customize > Connectors.
+
+Documentation: [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+
+### ChatGPT
+
+On the web, ChatGPT uses a remote server through a plugin:
+
+1. Open [ChatGPT Plugins](https://chatgpt.com/plugins).
+2. Select the plus button, then "Add custom MCP server".
+3. Enter a name and a description.
+4. Under "Connection", enter `https://data.evoost.ai/mcp`.
+5. The server needs no authentication. Review the warning and select "I understand and want to continue".
+6. Select "Create as a plugin" and review the tools it found.
+
+Then install the plugin, start a new conversation, type `@` and select it. OpenAI's page notes that account and workspace policies apply to adding custom servers.
+
+In the ChatGPT desktop app: open Settings, select "MCP servers", then "Add server"; enter a name, choose "Streamable HTTP" and give the address; save and select "Restart". The desktop app shares this configuration with Codex (below).
+
+Documentation: [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt) and [Model Context Protocol](https://developers.openai.com/codex/mcp).
+
+### Claude Code
+
+```sh
+claude mcp add --transport http evoost-data https://data.evoost.ai/mcp
+```
+
+That adds it for you in the current project. Add `--scope user` to have it in every project, or `--scope project` to write it to a `.mcp.json` at the root of the project that the team can commit ([`examples/claude-code/.mcp.json`](examples/claude-code/.mcp.json)):
+
+```json
+{
+  "mcpServers": {
+    "evoost-data": {
+      "type": "http",
+      "url": "https://data.evoost.ai/mcp"
+    }
+  }
+}
+```
+
+`claude mcp list` shows whether it connected; inside Claude Code, `/mcp`.
+
+Documentation: [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp).
+
+### Cursor
+
+[![Add eVoost Data to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=evoost-data&config=eyJ1cmwiOiJodHRwczovL2RhdGEuZXZvb3N0LmFpL21jcCJ9)
+
+The button opens Cursor's install link, which asks before installing. GitHub does not let a page link to `cursor://`, so the button goes through cursor.com; this is the link itself:
+
+```
+cursor://anysphere.cursor-deeplink/mcp/install?name=evoost-data&config=eyJ1cmwiOiJodHRwczovL2RhdGEuZXZvb3N0LmFpL21jcCJ9
+```
+
+By hand, put this in `~/.cursor/mcp.json` to have it in every project, or in `.cursor/mcp.json` inside one project ([`examples/cursor/mcp.json`](examples/cursor/mcp.json)):
+
+```json
+{
+  "mcpServers": {
+    "evoost-data": {
+      "url": "https://data.evoost.ai/mcp"
+    }
+  }
+}
+```
+
+Documentation: [Model context protocol (MCP)](https://cursor.com/docs/context/mcp) and [MCP install links](https://cursor.com/docs/context/mcp/install-links). Both addresses now lead to docs.grok.com, where the application is called Grok Build; the files and the link scheme keep the Cursor name.
+
+### VS Code (GitHub Copilot)
+
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_server-0098FF?style=flat-square)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522evoostData%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fdata.evoost.ai%252Fmcp%2522%257D)
+[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_server-24bfa5?style=flat-square)](https://vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522evoostData%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fdata.evoost.ai%252Fmcp%2522%257D)
+
+The buttons open VS Code's install link, which shows the server's details so that you can review the configuration before installing. VS Code documents that link as an integration with the editor. For a configuration that Copilot reads on its own, it documents these two ways.
+
+In the editor: run "Chat: Open Customizations" from the Command Palette, select "MCP Servers", then "Add Server" in the "User" group; choose "HTTP (HTTP or Server-Sent Events)", enter `https://data.evoost.ai/mcp`, give it the id `evoostData` and select "Global", then "Copilot Global".
+
+By hand, in `~/.copilot/mcp-config.json` to have it in every workspace, or in a `.mcp.json` at the root of a workspace to share it ([`examples/vscode/mcp-config.json`](examples/vscode/mcp-config.json)):
+
+```json
+{
+  "mcpServers": {
+    "evoostData": {
+      "type": "http",
+      "url": "https://data.evoost.ai/mcp",
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+VS Code's documentation says that `.vscode/mcp.json`, with a top-level `servers` object, is the format of its older Local harness, which is deprecated: use the files above for a new configuration.
+
+Documentation: [Add and use MCP servers in VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers), [MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) and [installation URLs](https://code.visualstudio.com/api/extension-guides/ai/mcp#create-an-mcp-installation-or-lookup-url).
+
+### Gemini CLI
+
+```sh
+gemini mcp add --transport http evoost-data https://data.evoost.ai/mcp
+```
+
+That writes to `.gemini/settings.json` in the current project; with `-s user` it writes to `~/.gemini/settings.json`. By hand, in either file ([`examples/gemini-cli/settings.json`](examples/gemini-cli/settings.json)):
+
+```json
+{
+  "mcpServers": {
+    "evoost-data": {
+      "httpUrl": "https://data.evoost.ai/mcp"
+    }
+  }
+}
+```
+
+The command writes the address as `"url"` with `"type": "http"`; the documentation gives `httpUrl` for the same thing, and Gemini CLI 0.72.0 connected with both. `gemini mcp list` shows whether it connected; inside Gemini CLI, `/mcp`.
+
+Documentation: [MCP servers with Gemini CLI](https://geminicli.com/docs/tools/mcp-server/).
+
+### Codex
+
+```sh
+codex mcp add evoost-data --url https://data.evoost.ai/mcp
+```
+
+Or by hand in `~/.codex/config.toml` ([`examples/codex/config.toml`](examples/codex/config.toml)):
+
+```toml
+[mcp_servers.evoost-data]
+url = "https://data.evoost.ai/mcp"
+```
+
+`codex mcp list` shows the configured servers; in the terminal interface, `/mcp`. The Codex extension for editors and the ChatGPT desktop app read the same file.
+
+Documentation: [Model Context Protocol](https://developers.openai.com/codex/mcp).
+
+### Windsurf
+
+Windsurf has been called Devin Desktop since June 2026, and its documentation has moved to docs.devin.ai. Its servers are kept in a file: `~/.config/devin/mcp_config.json` to have this one in every project, or `.devin/mcp_config.json` inside one project ([`examples/windsurf/mcp_config.json`](examples/windsurf/mcp_config.json)):
+
+```json
+{
+  "mcpServers": {
+    "evoost-data": {
+      "url": "https://data.evoost.ai/mcp"
+    }
+  }
+}
+```
+
+With the Devin CLI, which reads the same files:
+
+```sh
+devin mcp add evoost-data https://data.evoost.ai/mcp
+```
+
+The "Customize" page of the application, under "MCPs", lists the servers it has loaded.
+
+Documentation: [Devin Local customizations](https://docs.devin.ai/desktop/devin-local/customizations) and [MCP configuration](https://docs.devin.ai/cli/extensibility/mcp/configuration).
+
+### Any other client
+
+Give it the address and, if it asks, the transport (Streamable HTTP; some clients call it `http`) and no authentication. This is the configuration the portal itself publishes on its [developers page](https://data.evoost.ai/en/developers) ([`examples/other/mcp.json`](examples/other/mcp.json)):
+
+```json
+{
+  "mcpServers": {
+    "evoost-data": {
+      "type": "http",
+      "url": "https://data.evoost.ai/mcp"
+    }
+  }
+}
+```
+
+A client that only starts local servers over stdio cannot use this address directly.
+
+## What you can ask
+
+Each of these was asked of the server with real tool calls on 6 December 2026 and came back with a figure and its source. The second column is the path that answered it.
+
+| Question | How the server answers it |
+|---|---|
+| How many years of median income does an 80 m² flat cost in Málaga? | `find_territory`, then `get_territory`: `years_of_income` in `es-quorum-affordability-index` |
+| How many square metres does one income pay for in Madrid, and in Barcelona? | `list_findings`: the figures of the finding `square-metres-on-one-income` |
+| Are homes in Valladolid appraised above or below their 2007 value? | `find_territory`, then `query` on `es-appraised-value-municipalities` (`value_eur_m2` and `index_2007`) |
+| How many homes were completed in Abu Dhabi in the latest quarter? | `find_territory`, then `get_territory` with `ae-abu-dhabi-residential-completions` |
+| What population does Abu Dhabi project for 2040? | `query` on `ae-abu-dhabi-population-projection` |
+| What share of the households aged 30 to 44 own their home in Spain, year by year? | `query` on `es-household-tenure-by-age` (`owned_30_44_pct`) |
+| How has the price of urban land in the Balearic Islands moved since 2007? | `find_territory`, then `query` on `es-urban-land-price` |
+| How many homes were completed in Cluj county, year by year? | `find_territory`, then `query` on `ro-homes-completed-by-county` |
+| How much has the cost of building homes in Spain risen since 2007? | `query` on `es-residential-construction-cost` (`index_2007`) |
+| How do I cite the dataset behind that figure? | `cite` |
+
+Two readings to keep in mind, in the portal's own words: an appraised value is not a sale price, and income is net income per consumption unit, not a salary. The age groups of the tenure dataset are those of the household's reference person: it counts households already formed, not people.
+
+## Try it without an assistant
+
+The server speaks JSON-RPC over HTTP `POST`, so `curl` is enough. List the tools:
+
+```sh
+curl -s https://data.evoost.ai/mcp \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Turn a name into a territory id:
+
+```sh
+curl -s https://data.evoost.ai/mcp \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"find_territory","arguments":{"query":"Valladolid","country":"ES"}}}'
+```
+
+[`examples/try.sh`](examples/try.sh) runs these and a few more calls in a row. The same data is also a REST API, described in an [OpenAPI document](https://data.evoost.ai/openapi.json):
+
+```sh
+curl -s "https://data.evoost.ai/api/v1/territories?q=Madrid"
+```
+
+## Technical details
+
+<!-- BEGIN GENERATED: server -->
+| | |
+|---|---|
+| Address | `https://data.evoost.ai/mcp` |
+| Transport | Streamable HTTP (`streamable-http` in the server card) |
+| Server | `evoost-data` (eVoost Data), version 1.0.0 |
+| Protocol versions | `2025-11-25`, `2025-06-18`, `2025-03-26` |
+| Capabilities | `tools`, `resources` |
+| Resources | [eVoost Data llms.txt](https://data.evoost.ai/llms.txt) |
+<!-- END GENERATED: server -->
+
+- **No authentication.** No key, no account, no OAuth; the first call works without credentials.
+- **Read-only.** There are no write tools.
+- **`POST` only.** A `GET` to the address answers 405. The calls in this guide were answered as `application/json`, with no session to keep, and `tools/list` and `tools/call` worked without a previous `initialize`.
+- **Two forms of each result.** A tool result has a text block (one summary line, then the JSON) and the same JSON as `structuredContent`.
+- **Errors say what to fix.** A call the server cannot serve comes back as a result with `isError: true` and a sentence such as «Unknown dataset nope. Use list_datasets.». An unknown tool is a JSON-RPC error. In the REST API, errors follow the problem format of RFC 9457.
+- **No prompts.** The server offers tools and the resource listed above.
+
+Limits of the open plan:
+
+<!-- BEGIN GENERATED: limits -->
+- 120 requests every 60 seconds per client (`rate_limit` at [`https://data.evoost.ai/api/v1`](https://data.evoost.ai/api/v1)).
+- At most 1000 rows per `query` call (the maximum of `limit` in its input schema); the answer carries `total`, and `offset` pages through the rest.
+<!-- END GENERATED: limits -->
+
+The `RateLimit` headers of each answer say how many requests are left; beyond the limit the answer is 429 with `Retry-After`. The portal's [pricing page](https://data.evoost.ai/en/pricing) adds that the open plan has no bulk delivery and no service commitment, and that anything beyond it is agreed with eVoost.
+
+More for developers and agents: the [developers page](https://data.evoost.ai/en/developers), the [guide for agents](https://data.evoost.ai/agents.md), [`llms.txt`](https://data.evoost.ai/llms.txt), the [server card](https://data.evoost.ai/.well-known/mcp/server-card.json) and the REST API at `https://data.evoost.ai/api/v1`.
+
+This repository also carries a [`server.json`](server.json) for the official MCP registry. The entry is pending: the server is not published there yet.
+
+## Licence and citation
+
+eVoost's own texts and derived data are published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): they can be used, commercially too, by citing the source. This guide is under the same licence ([`LICENSE`](LICENSE)).
+
+Each source keeps its own conditions. They are stated on every dataset, and they come with every answer in `license` and `license_url`. The source data and the thresholds belong to the bodies named there; the calculations on top of them are eVoost's own. None of those bodies takes part in the portal, sponsors it or endorses it.
+
+To cite, quote the figure with its unit, its period and its source. The `cite` tool returns the citation line of a dataset in Spanish and English, with the attribution its publisher requires, its licence and the link to the original; the page of each dataset carries the same line.
+
+## Privacy
+
+The portal's [privacy page](https://data.evoost.ai/en/privacy) says, as read on 6 December 2026:
+
+- The site has no accounts, no cookies, no analytics and no advertising, and loads nothing from third parties.
+- With each request, its servers receive the IP address and the identifier of the browser or program making it. They are used to deliver the answer, to keep the service secure and to limit abusive use of the API: requests are counted per IP address, in memory, for one minute. They are not used to identify anyone or to build profiles, and they are not combined with any other data.
+- The site is served from Google Cloud, in the European Union (Belgium), behind Google's content delivery network. Access logs are kept for 30 days.
+- The data it publishes is aggregate statistics from official sources. It contains no personal data and does not allow any person to be identified.
+
+The one piece of personal data the site keeps is the email address of whoever asks to receive its findings by email; the same page explains how it is handled.
+
+## Where to report an error
+
+If a figure does not add up, write to [hello@evoost.ai](mailto:hello@evoost.ai) with the page and the figure. The portal checks it against the original source and, if it was wrong, the correction appears on its [corrections page](https://data.evoost.ai/en/corrections) with its date. That page covers the MCP server too.
+
+If the error is in this guide (a configuration that no longer works, a step that has changed), open an issue in this repository.
+
+## What it is not
+
+- It is not a gateway to every table of every statistics office. It is a small catalogue of datasets, each one compared with its original before it is published. The [datasets](#datasets) table is the whole of it.
+- It is not listings, asking prices or the value of one specific home. It is aggregate statistics, not a valuation.
+- It has nothing about a person.
+- It does not cover countries other than those `list_countries` returns.
+- It does not make a model right. A model can still misread an answer: pick the wrong territory, compare a half year with a full one, or treat an appraised value as a sale price. That is why each value carries its link. When the figure matters, follow it.
+
+## About this repository
+
+The tables of datasets and tools, the count of findings, the example answer, the limits and the server details are not typed by hand. [`scripts/update_readme.py`](scripts/update_readme.py) reads them from the live server and API and rewrites what sits between the `GENERATED` markers; a [workflow](.github/workflows/update.yml) runs it every day and commits only when something changed. If the server does not answer, or answers something the script does not expect, it stops without writing.
+
+```sh
+python3 scripts/update_readme.py
+```
+
+## En español
+
+[eVoost Data](https://data.evoost.ai/es) es el portal de datos abiertos de eVoost AI: estadística oficial de vivienda y los indicadores calculados con ella, con la fuente en cada cifra. Su servidor MCP permite que un asistente de IA liste los conjuntos de datos, busque un territorio, consulte las filas y cite cada cifra con su unidad, su periodo, su fuente y su licencia. Es remoto, de solo lectura y gratis, sin clave y sin registro. Hoy cubre España, el emirato de Abu Dabi y Rumanía.
+
+```
+https://data.evoost.ai/mcp
+```
+
+Este repositorio es la guía del servidor, no su código. Las tablas de [conjuntos de datos](#datasets) y de [herramientas](#tools) de arriba se generan cada día a partir del servidor.
+
+Cómo conectarlo. En todos los casos hacen falta los mismos tres datos: la dirección, el transporte Streamable HTTP y ningún inicio de sesión.
+
+- **Claude (web y escritorio):** en [Customize > Connectors](https://claude.ai/customize/connectors), «+ Add», «Add custom connector», pegar la dirección y elegir «No sign-in».
+- **ChatGPT:** en [ChatGPT Plugins](https://chatgpt.com/plugins), el botón «+», «Add custom MCP server», pegar la dirección y «Create as a plugin». En la aplicación de escritorio: Settings, «MCP servers», «Add server», «Streamable HTTP».
+- **Claude Code:** `claude mcp add --transport http evoost-data https://data.evoost.ai/mcp`
+- **Cursor:** el botón de [su apartado](#cursor), o el fichero `~/.cursor/mcp.json`.
+- **VS Code (GitHub Copilot):** los botones de [su apartado](#vs-code-github-copilot), o el fichero `~/.copilot/mcp-config.json`.
+- **Gemini CLI:** `gemini mcp add --transport http evoost-data https://data.evoost.ai/mcp`
+- **Codex:** `codex mcp add evoost-data --url https://data.evoost.ai/mcp`
+- **Windsurf (ahora Devin Desktop):** el fichero `~/.config/devin/mcp_config.json`.
+- **Cualquier otro cliente:** la dirección, transporte Streamable HTTP y sin autenticación.
+
+Los ficheros listos para copiar están en [`examples/`](examples/), y los pasos de cada cliente, con el enlace a su documentación, en [How to connect](#how-to-connect).
+
+Los textos y los datos derivados de eVoost se publican con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es); cada fuente conserva sus condiciones, que vienen en cada respuesta. Para avisar de un error en una cifra: [hello@evoost.ai](mailto:hello@evoost.ai). En el portal: [desarrolladores](https://data.evoost.ai/es/developers), [método](https://data.evoost.ai/es/method) y [privacidad](https://data.evoost.ai/es/privacy).
