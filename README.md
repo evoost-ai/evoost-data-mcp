@@ -45,7 +45,7 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
   "dataset": {
     "id": "es-appraised-value-municipalities",
     "title": {"en": "Appraised home value by municipality, 2005–2026"},
-    "version": "1.0.0",
+    "version": "1.0.1",
     "source": {
       "id": "es_mivau",
       "name": "Ministerio de Vivienda y Agenda Urbana (MIVAU)",
@@ -58,7 +58,7 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
     "period": {"en": "2005–2026 (2026: Q1–Q2)"},
     "retrieved": "2026-10-04",
     "source_updated": "2026-09-17",
-    "checked": {"en": "Every value against the ministry's live file on 2026-11-30: 6,223 identical. In six cells of Q2 2013 the file carries the number 15 where there is no representative value; they are treated as no data"}
+    "checked": {"en": "Every value against the ministry's live file on 2026-12-02: 6,223 identical. In six cells of Q2 2013 the file carries the number 15 where there is no representative value; they are treated as no data. Each value is the exact mean of the quarters with data, rounded to one decimal; since version 1.0.1 a mean ending in 5 always rounds up, which moved 643 values by one tenth and changes no published figure"}
   },
   "columns": [
     {
@@ -116,7 +116,7 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
 ## Datasets
 
 <!-- BEGIN GENERATED: datasets -->
-21 datasets, read from [`https://data.evoost.ai/api/v1/datasets`](https://data.evoost.ai/api/v1/datasets).
+27 datasets, read from [`https://data.evoost.ai/api/v1/datasets`](https://data.evoost.ai/api/v1/datasets).
 
 | Dataset | Title | Source | Period | Grain | Countries |
 |---|---|---|---|---|---|
@@ -127,11 +127,17 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
 | [`es-fixed-mortgage-rate`](https://data.evoost.ai/en/datasets/es-fixed-mortgage-rate) | Average fixed rate on home mortgages, Spain, 2009–2026 | Instituto Nacional de Estadística (INE) | January 2009 – August 2026 | a country and a month | Spain |
 | [`es-house-price-index`](https://data.evoost.ai/en/datasets/es-house-price-index) | House price index, new and existing homes, Spain, 2007–2025 | Instituto Nacional de Estadística (INE) | 2007–2025 | a country and a year | Spain |
 | [`es-house-price-index-quarterly`](https://data.evoost.ai/en/datasets/es-house-price-index-quarterly) | House price index by quarter and region, Spain, 2007–2026 | Instituto Nacional de Estadística (INE) | first quarter of 2007 to third quarter of 2026 | a territory and a quarter | Spain |
+| [`es-rent-price-index`](https://data.evoost.ai/en/datasets/es-rent-price-index) | Rent price index by municipality, province and region, Spain, 2011–2024 | Instituto Nacional de Estadística (INE) | 2011–2024 | a territory and a year | Spain |
+| [`es-home-sales-monthly`](https://data.evoost.ai/en/datasets/es-home-sales-monthly) | Home sales by month, province and region, Spain, 2007–2026 | Instituto Nacional de Estadística (INE) | January 2007 to September 2026 | a territory and a month | Spain |
+| [`es-home-mortgages-monthly`](https://data.evoost.ai/en/datasets/es-home-mortgages-monthly) | Mortgages on homes by month, province and region, Spain, 2003–2026 | Instituto Nacional de Estadística (INE) | January 2003 to September 2026 | a territory and a month | Spain |
+| [`es-tourist-dwellings`](https://data.evoost.ai/en/datasets/es-tourist-dwellings) | Tourist dwellings by province and region, Spain, 2020–2026 | Instituto Nacional de Estadística (INE) | 13 counts, August 2020 to May 2026: February and August until August 2024; May and November since November 2024 | a territory and a count (a month) | Spain |
 | [`es-households-by-size`](https://data.evoost.ai/en/datasets/es-households-by-size) | Households by size, Spain, 2021–2026 | Instituto Nacional de Estadística (INE) | 1 January 2021 – 1 October 2026 | a country and a quarter | Spain |
 | [`es-household-projection-by-size`](https://data.evoost.ai/en/datasets/es-household-projection-by-size) | Household projection by size, Spain, 2026–2041 | Instituto Nacional de Estadística (INE) | 2026–2041 | a country and a year | Spain |
 | [`es-household-tenure-by-age`](https://data.evoost.ai/en/datasets/es-household-tenure-by-age) | Households that own or rent their home, by age, Spain, 2004–2025 | Instituto Nacional de Estadística (INE) | 2004–2025 | a country and a year | Spain |
 | [`es-urban-land-price`](https://data.evoost.ai/en/datasets/es-urban-land-price) | Price of urban land, Spain, 2004–2026 | Ministerio de Vivienda y Agenda Urbana (MIVAU) | 2004–2026 (2026: Q1–Q2) | a territory (country, region or province) and a year | Spain |
+| [`es-home-permits-and-completions-monthly`](https://data.evoost.ai/en/datasets/es-home-permits-and-completions-monthly) | Homes with a permit for new construction and homes completed by month, province and region, Spain, 1991–2026 | Ministerio de Transportes y Movilidad Sostenible | November 1991 to August 2026 | a territory (country, region or province) and a month | Spain |
 | [`es-catalonia-signed-rent-municipalities`](https://data.evoost.ai/en/datasets/es-catalonia-signed-rent-municipalities) | Signed rent in Catalonia by municipality, 2005–2026 | Generalitat de Catalunya. Departament de Territori, Habitatge i Transició Ecològica | 2005–2026 for Catalonia and its provinces; 2007–2026 for municipalities (2026: January–June) | a territory (Catalonia, province or municipality) and a year | Spain |
+| [`es-catalonia-housing-starts-municipalities`](https://data.evoost.ai/en/datasets/es-catalonia-housing-starts-municipalities) | Homes started and completed in Catalonia by municipality, 1990–2025 | Generalitat de Catalunya. Departament de Territori, Habitatge i Transició Ecològica | 1990–2025 | a territory (Catalonia, province or municipality) and a year | Spain |
 | [`es-balearic-islands-planned-homes-municipalities`](https://data.evoost.ai/en/datasets/es-balearic-islands-planned-homes-municipalities) | Homes planned in development land, by municipality: Balearic Islands | Ministerio de Vivienda y Agenda Urbana (MIVAU) | Release of 26 November 2026. Each municipality's information reaches the day in its row: between December 2017 and December 2025 | a territory (province or municipality) | Spain |
 | [`es-balearic-islands-population-municipalities`](https://data.evoost.ai/en/datasets/es-balearic-islands-population-municipalities) | Official population by municipality, Balearic Islands, 2021–2025 | Instituto Nacional de Estadística (INE) | 1 January 2021 – 1 January 2025 | a territory (province or municipality) and a year | Spain |
 | [`es-balearic-islands-strategic-residential-projects`](https://data.evoost.ai/en/datasets/es-balearic-islands-strategic-residential-projects) | Strategic residential projects: homes each one provides for, Balearic Islands | Observatori de l'Habitatge de les Illes Balears (OHIB). Govern de les Illes Balears | Data updated by the observatory in 2026, read on 3 December 2026 | a project | Spain |
@@ -157,10 +163,10 @@ Each id links to the page of the dataset, with its columns, its source, what was
 | `describe_dataset` | Everything about one dataset: columns with types and units, source and origin table, licence, period, coverage, when it was retrieved, how it was checked against the source, download links and how to cite it. |
 | `query` | Rows of a dataset filtered on its declared columns (no SQL). Operators: eq, ne, gt, gte, lt, lte, in, contains. Returns at most 1000 rows per call with the total, plus the source, licence and check of the dataset. Example: dataset es-appraised-value-municipalities, where [{column: "territory", op: "eq", value: "ES:ine:28079"}, {column: "year", op: "gte", value: 2020}]. |
 | `find_territory` | Looks up territories (municipalities, provinces, regions, countries) by name, ignoring accents and case, and returns their ids. Always call it before get_territory or compare_territories when you only have a name. |
-| `get_territory` | The latest figure of every measure in every dataset that covers a territory. Each figure carries its unit, period, source, licence and the date it was retrieved, and `coverage` when its period is not complete (a year with quarters: 2 is half a year). Quote those with the number. A territory can be a municipality, a province, a region or a country. |
+| `get_territory` | The latest figure of every measure in every dataset that covers a territory. Each figure carries its unit, period, source, licence and the date it was retrieved, and `coverage` when its period is not complete (a year with quarters: 2 is half a year), so a figure can be quoted with them. A territory can be a municipality, a province, a region or a country. |
 | `compare_territories` | The latest value of one measure for several territories of the same dataset, sorted from highest to lowest, each with its source. Only compares what the same dataset measures the same way. |
 | `get_definition` | The definitions and thresholds behind the indicators of a country (who the person is, which flat, which mortgage, the effort limits), each with the official source that sets it. A threshold applies only in its own country. |
-| `cite` | The citation line of a dataset in Spanish and English, with the attribution its publisher requires, its licence and the link to the original. Use it whenever you quote a figure. |
+| `cite` | The citation line of a dataset in Spanish and English, with the attribution its publisher requires, its licence and the link to the original. Call it when a figure of a dataset is going to be quoted. |
 | `list_findings` | Findings published by eVoost Data, newest first: one sentence each, in Spanish and English, with the day it was published (`published`) and the last day it changed (`updated`), every figure behind it, the datasets it uses and what it does not say. The figures are recomputed from the datasets on every call. |
 <!-- END GENERATED: tools -->
 
@@ -169,7 +175,7 @@ The server's own instructions to a model are short: start with `list_countries` 
 ## Findings
 
 <!-- BEGIN GENERATED: findings -->
-12 findings published. Each one, with its chart, how to read it and what it does not say, is at [data.evoost.ai/en/findings](https://data.evoost.ai/en/findings); the same list comes from the `list_findings` tool and from [`https://data.evoost.ai/api/v1/findings`](https://data.evoost.ai/api/v1/findings).
+13 findings published. Each one, with its chart, how to read it and what it does not say, is at [data.evoost.ai/en/findings](https://data.evoost.ai/en/findings); the same list comes from the `list_findings` tool and from [`https://data.evoost.ai/api/v1/findings`](https://data.evoost.ai/api/v1/findings).
 <!-- END GENERATED: findings -->
 
 ## How to connect
