@@ -175,7 +175,7 @@ The server's own instructions to a model are short: start with `list_countries` 
 ## Findings
 
 <!-- BEGIN GENERATED: findings -->
-13 findings published. Each one, with its chart, how to read it and what it does not say, is at [data.evoost.ai/en/findings](https://data.evoost.ai/en/findings); the same list comes from the `list_findings` tool and from [`https://data.evoost.ai/api/v1/findings`](https://data.evoost.ai/api/v1/findings).
+14 findings published. Each one, with its chart, how to read it and what it does not say, is at [data.evoost.ai/en/findings](https://data.evoost.ai/en/findings); the same list comes from the `list_findings` tool and from [`https://data.evoost.ai/api/v1/findings`](https://data.evoost.ai/api/v1/findings).
 <!-- END GENERATED: findings -->
 
 ## How to connect
