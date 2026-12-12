@@ -116,7 +116,7 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
 ## Datasets
 
 <!-- BEGIN GENERATED: datasets -->
-27 datasets, read from [`https://data.evoost.ai/api/v1/datasets`](https://data.evoost.ai/api/v1/datasets).
+28 datasets, read from [`https://data.evoost.ai/api/v1/datasets`](https://data.evoost.ai/api/v1/datasets).
 
 | Dataset | Title | Source | Period | Grain | Countries |
 |---|---|---|---|---|---|
@@ -141,6 +141,7 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
 | [`es-balearic-islands-planned-homes-municipalities`](https://data.evoost.ai/en/datasets/es-balearic-islands-planned-homes-municipalities) | Homes planned in development land, by municipality: Balearic Islands | Ministerio de Vivienda y Agenda Urbana (MIVAU) | Release of 26 November 2026. Each municipality's information reaches the day in its row: between December 2017 and December 2025 | a territory (province or municipality) | Spain |
 | [`es-balearic-islands-population-municipalities`](https://data.evoost.ai/en/datasets/es-balearic-islands-population-municipalities) | Official population by municipality, Balearic Islands, 2021–2025 | Instituto Nacional de Estadística (INE) | 1 January 2021 – 1 January 2025 | a territory (province or municipality) and a year | Spain |
 | [`es-balearic-islands-strategic-residential-projects`](https://data.evoost.ai/en/datasets/es-balearic-islands-strategic-residential-projects) | Strategic residential projects: homes each one provides for, Balearic Islands | Observatori de l'Habitatge de les Illes Balears (OHIB). Govern de les Illes Balears | Data updated by the observatory in 2026, read on 3 December 2026 | a project | Spain |
+| [`es-grid-plan-2030-residential-bays`](https://data.evoost.ai/en/datasets/es-grid-plan-2030-residential-bays) | Transmission grid bays reserved for housing, Spain's 2030 electricity plan | Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO) | Expected to enter service between 2026 and 2030; those the plan gives as already in service (PES) carry no year | a substation, a voltage, a purpose and an expected year | Spain |
 | [`ae-abu-dhabi-residential-completions`](https://data.evoost.ai/en/datasets/ae-abu-dhabi-residential-completions) | Residential units completed in the Emirate of Abu Dhabi, by quarter, 2022–2026 | Statistics Centre - Abu Dhabi (SCAD) | Q1 2022 to Q2 2026 | the emirate and a quarter | United Arab Emirates |
 | [`ae-abu-dhabi-population`](https://data.evoost.ai/en/datasets/ae-abu-dhabi-population) | Population of the Emirate of Abu Dhabi, 1960–2025 | Statistics Centre - Abu Dhabi (SCAD) | 1960–2025 (the regions, from 2006) | the emirate and a year | United Arab Emirates |
 | [`ae-abu-dhabi-population-projection`](https://data.evoost.ai/en/datasets/ae-abu-dhabi-population-projection) | Population projection for the Emirate of Abu Dhabi, 2024–2040 | Statistics Centre - Abu Dhabi (SCAD) | 2024, 2025, 2030, 2035 and 2040 | the emirate and a year | United Arab Emirates |
@@ -175,7 +176,7 @@ The server's own instructions to a model are short: start with `list_countries` 
 ## Findings
 
 <!-- BEGIN GENERATED: findings -->
-15 findings published. Each one, with its chart, how to read it and what it does not say, is at [data.evoost.ai/en/findings](https://data.evoost.ai/en/findings); the same list comes from the `list_findings` tool and from [`https://data.evoost.ai/api/v1/findings`](https://data.evoost.ai/api/v1/findings).
+16 findings published. Each one, with its chart, how to read it and what it does not say, is at [data.evoost.ai/en/findings](https://data.evoost.ai/en/findings); the same list comes from the `list_findings` tool and from [`https://data.evoost.ai/api/v1/findings`](https://data.evoost.ai/api/v1/findings).
 <!-- END GENERATED: findings -->
 
 ## How to connect
