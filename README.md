@@ -58,7 +58,11 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
     "period": {"en": "2005–2026 (2026: Q1–Q2)"},
     "retrieved": "2026-10-04",
     "source_updated": "2026-09-17",
-    "checked": {"en": "Every value against the ministry's live file on 2026-12-02: 6,223 identical. In six cells of Q2 2013 the file carries the number 15 where there is no representative value; they are treated as no data. Each value is the exact mean of the quarters with data, rounded to one decimal; since version 1.0.1 a mean ending in 5 always rounds up, which moved 643 values by one tenth and changes no published figure"}
+    "checked": {"en": "Every value against the ministry's live file on 2026-12-02: 6,223 identical. In six cells of Q2 2013 the file carries the number 15 where there is no representative value; they are treated as no data. Each value is the exact mean of the quarters with data, rounded to one decimal; since version 1.0.1 a mean ending in 5 always rounds up, which moved 643 values by one tenth and changes no published figure"},
+    "revision": {
+      "id": "adc6d7d70f14f5397a39bc1c3ff4aa2f5643e8d746f99cbcb51948ae5cfe41b4",
+      "data_sha256": "777e9ae4a0f1307a474a3f9ea756c0a3f151f66d72b37070c3fa0996d241c287"
+    }
   },
   "columns": [
     {
@@ -116,21 +120,33 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
 ## Datasets
 
 <!-- BEGIN GENERATED: datasets -->
-28 datasets, read from [`https://data.evoost.ai/api/v1/datasets`](https://data.evoost.ai/api/v1/datasets).
+40 datasets, read from [`https://data.evoost.ai/api/v1/datasets`](https://data.evoost.ai/api/v1/datasets).
 
 | Dataset | Title | Source | Period | Grain | Countries |
 |---|---|---|---|---|---|
+| [`pt-house-price-index-quarterly`](https://data.evoost.ai/en/datasets/pt-house-price-index-quarterly) | Portugal house price index, quarterly | Eurostat | Q1 2008 – Q2 2026 | Portugal and a quarter | Portugal |
+| [`pt-dwelling-permits-monthly`](https://data.evoost.ai/en/datasets/pt-dwelling-permits-monthly) | Portugal dwelling permits index, monthly | Eurostat | January 1995 – September 2026 | Portugal and a month | Portugal |
+| [`pt-municipal-home-sales`](https://data.evoost.ai/en/datasets/pt-municipal-home-sales) | Home sales and sale prices by municipality in Portugal | Instituto Nacional de Estatística (Portugal) | Q4 2019 – Q2 2026 | Territory and ending quarter of the rolling window | Portugal |
+| [`pt-municipal-new-rents`](https://data.evoost.ai/en/datasets/pt-municipal-new-rents) | Rents on new leases by municipality in Portugal | Instituto Nacional de Estatística (Portugal) | Q1 2020 – Q2 2026 | Territory and ending quarter of the rolling window | Portugal |
+| [`pt-municipal-housing-construction`](https://data.evoost.ai/en/datasets/pt-municipal-housing-construction) | Dwellings permitted and completed by municipality in Portugal | Instituto Nacional de Estatística (Portugal) | 2011–2025 | Territory and calendar year | Portugal |
+| [`pt-municipal-resident-population`](https://data.evoost.ai/en/datasets/pt-municipal-resident-population) | Resident population by municipality in Portugal | Instituto Nacional de Estatística (Portugal) | 2021–2025 | Territory and reference year | Portugal |
+| [`pt-municipal-census-households`](https://data.evoost.ai/en/datasets/pt-municipal-census-households) | Households in the 2021 census by municipality in Portugal | Instituto Nacional de Estatística (Portugal) | 2021 Census | Territory in the 2021 Census | Portugal |
 | [`es-quorum-affordability-index`](https://data.evoost.ai/en/datasets/es-quorum-affordability-index) | Quórum housing affordability index, 306 municipalities | eVoost AI | 2026 (inputs dated 2024 to 2026) | a municipality | Spain |
 | [`es-appraised-value-municipalities`](https://data.evoost.ai/en/datasets/es-appraised-value-municipalities) | Appraised home value by municipality, 2005–2026 | Ministerio de Vivienda y Agenda Urbana (MIVAU) | 2005–2026 (2026: Q1–Q2) | a municipality and a year | Spain |
-| [`es-residential-construction-cost`](https://data.evoost.ai/en/datasets/es-residential-construction-cost) | Construction cost of residential buildings, Spain, 2005–2026 | Eurostat | 2005–2026 (2026: Q1–Q2) | a country and a year | Spain |
-| [`es-home-sales-new-existing`](https://data.evoost.ai/en/datasets/es-home-sales-new-existing) | Sales of new and existing homes, Spain, 2007–2026 | Instituto Nacional de Estadística (INE) | 2007–2026 (2026: January to August) | a country and a year | Spain |
-| [`es-fixed-mortgage-rate`](https://data.evoost.ai/en/datasets/es-fixed-mortgage-rate) | Average fixed rate on home mortgages, Spain, 2009–2026 | Instituto Nacional de Estadística (INE) | January 2009 – August 2026 | a country and a month | Spain |
+| [`es-residential-construction-cost`](https://data.evoost.ai/en/datasets/es-residential-construction-cost) | Construction cost of residential buildings, Spain, 2005–2026 | Eurostat | 2005–2026 (2026: Q1–Q3) | a country and a year | Spain |
+| [`es-home-sales-new-existing`](https://data.evoost.ai/en/datasets/es-home-sales-new-existing) | Sales of new and existing homes, Spain, 2007–2026 | Instituto Nacional de Estadística (INE) | 2007–2026 (2026: January to September) | a country and a year | Spain |
+| [`es-fixed-mortgage-rate`](https://data.evoost.ai/en/datasets/es-fixed-mortgage-rate) | Average fixed rate on home mortgages, Spain, 2009–2026 | Instituto Nacional de Estadística (INE) | January 2009 – September 2026 | a country and a month | Spain |
 | [`es-house-price-index`](https://data.evoost.ai/en/datasets/es-house-price-index) | House price index, new and existing homes, Spain, 2007–2025 | Instituto Nacional de Estadística (INE) | 2007–2025 | a country and a year | Spain |
 | [`es-house-price-index-quarterly`](https://data.evoost.ai/en/datasets/es-house-price-index-quarterly) | House price index by quarter and region, Spain, 2007–2026 | Instituto Nacional de Estadística (INE) | first quarter of 2007 to third quarter of 2026 | a territory and a quarter | Spain |
 | [`es-rent-price-index`](https://data.evoost.ai/en/datasets/es-rent-price-index) | Rent price index by municipality, province and region, Spain, 2011–2024 | Instituto Nacional de Estadística (INE) | 2011–2024 | a territory and a year | Spain |
 | [`es-home-sales-monthly`](https://data.evoost.ai/en/datasets/es-home-sales-monthly) | Home sales by month, province and region, Spain, 2007–2026 | Instituto Nacional de Estadística (INE) | January 2007 to September 2026 | a territory and a month | Spain |
 | [`es-home-mortgages-monthly`](https://data.evoost.ai/en/datasets/es-home-mortgages-monthly) | Mortgages on homes by month, province and region, Spain, 2003–2026 | Instituto Nacional de Estadística (INE) | January 2003 to September 2026 | a territory and a month | Spain |
 | [`es-tourist-dwellings`](https://data.evoost.ai/en/datasets/es-tourist-dwellings) | Tourist dwellings by province and region, Spain, 2020–2026 | Instituto Nacional de Estadística (INE) | 13 counts, August 2020 to May 2026: February and August until August 2024; May and November since November 2024 | a territory and a count (a month) | Spain |
+| [`pt-municipal-census-dwellings`](https://data.evoost.ai/en/datasets/pt-municipal-census-dwellings) | Dwellings and occupancy in Portugal, 2021 census | Instituto Nacional de Estatística (Portugal) | 2021 census | a municipality or the country in the 2021 census | Portugal |
+| [`es-catalonia-resident-workers`](https://data.evoost.ai/en/datasets/es-catalonia-resident-workers) | Affiliated people by residence, Catalonia, 2021–2026 | Institut d'Estadística de Catalunya (Idescat) | January 2021 – November 2026 | a municipality and a month | Spain |
+| [`es-catalonia-workplace-affiliations`](https://data.evoost.ai/en/datasets/es-catalonia-workplace-affiliations) | Affiliations by contribution-account location, Catalonia, 2026 | Institut d'Estadística de Catalunya (Idescat) | March – September 2026, quarter-end observations | a municipality and an observation month | Spain |
+| [`es-catalonia-disposable-income`](https://data.evoost.ai/en/datasets/es-catalonia-disposable-income) | Gross disposable income per inhabitant, Catalonia, 2010–2023 | Institut d'Estadística de Catalunya (Idescat) | 2010–2023; 2023 provisional | a municipality and a year | Spain |
+| [`es-households-territorial`](https://data.evoost.ai/en/datasets/es-households-territorial) | Households by size, region and province, 2021–2026 | Instituto Nacional de Estadística (INE) | 1 January 2021 – 1 October 2026 | a territory and a date | Spain |
 | [`es-households-by-size`](https://data.evoost.ai/en/datasets/es-households-by-size) | Households by size, Spain, 2021–2026 | Instituto Nacional de Estadística (INE) | 1 January 2021 – 1 October 2026 | a country and a quarter | Spain |
 | [`es-household-projection-by-size`](https://data.evoost.ai/en/datasets/es-household-projection-by-size) | Household projection by size, Spain, 2026–2041 | Instituto Nacional de Estadística (INE) | 2026–2041 | a country and a year | Spain |
 | [`es-household-tenure-by-age`](https://data.evoost.ai/en/datasets/es-household-tenure-by-age) | Households that own or rent their home, by age, Spain, 2004–2025 | Instituto Nacional de Estadística (INE) | 2004–2025 | a country and a year | Spain |
@@ -139,7 +155,7 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
 | [`es-catalonia-signed-rent-municipalities`](https://data.evoost.ai/en/datasets/es-catalonia-signed-rent-municipalities) | Signed rent in Catalonia by municipality, 2005–2026 | Generalitat de Catalunya. Departament de Territori, Habitatge i Transició Ecològica | 2005–2026 for Catalonia and its provinces; 2007–2026 for municipalities (2026: January–June) | a territory (Catalonia, province or municipality) and a year | Spain |
 | [`es-catalonia-housing-starts-municipalities`](https://data.evoost.ai/en/datasets/es-catalonia-housing-starts-municipalities) | Homes started and completed in Catalonia by municipality, 1990–2025 | Generalitat de Catalunya. Departament de Territori, Habitatge i Transició Ecològica | 1990–2025 | a territory (Catalonia, province or municipality) and a year | Spain |
 | [`es-balearic-islands-planned-homes-municipalities`](https://data.evoost.ai/en/datasets/es-balearic-islands-planned-homes-municipalities) | Homes planned in development land, by municipality: Balearic Islands | Ministerio de Vivienda y Agenda Urbana (MIVAU) | Release of 26 November 2026. Each municipality's information reaches the day in its row: between December 2017 and December 2025 | a territory (province or municipality) | Spain |
-| [`es-balearic-islands-population-municipalities`](https://data.evoost.ai/en/datasets/es-balearic-islands-population-municipalities) | Official population by municipality, Balearic Islands, 2021–2025 | Instituto Nacional de Estadística (INE) | 1 January 2021 – 1 January 2025 | a territory (province or municipality) and a year | Spain |
+| [`es-balearic-islands-population-municipalities`](https://data.evoost.ai/en/datasets/es-balearic-islands-population-municipalities) | Official population by municipality, Balearic Islands, 2021–2026 | Instituto Nacional de Estadística (INE) | 1 January 2021 – 1 January 2026 | a territory (province or municipality) and a year | Spain |
 | [`es-balearic-islands-strategic-residential-projects`](https://data.evoost.ai/en/datasets/es-balearic-islands-strategic-residential-projects) | Strategic residential projects: homes each one provides for, Balearic Islands | Observatori de l'Habitatge de les Illes Balears (OHIB). Govern de les Illes Balears | Data updated by the observatory in 2026, read on 3 December 2026 | a project | Spain |
 | [`es-grid-plan-2030-residential-bays`](https://data.evoost.ai/en/datasets/es-grid-plan-2030-residential-bays) | Transmission grid bays reserved for housing, Spain's 2030 electricity plan | Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO) | Expected to enter service between 2026 and 2030; those the plan gives as already in service (PES) carry no year | a substation, a voltage, a purpose and an expected year | Spain |
 | [`ae-abu-dhabi-residential-completions`](https://data.evoost.ai/en/datasets/ae-abu-dhabi-residential-completions) | Residential units completed in the Emirate of Abu Dhabi, by quarter, 2022–2026 | Statistics Centre - Abu Dhabi (SCAD) | Q1 2022 to Q2 2026 | the emirate and a quarter | United Arab Emirates |
@@ -155,17 +171,19 @@ Each id links to the page of the dataset, with its columns, its source, what was
 ## Tools
 
 <!-- BEGIN GENERATED: tools -->
-10 tools, read from `tools/list`. The descriptions are the server's own. Every one is annotated as read-only (`readOnlyHint: true`).
+12 tools, read from `tools/list`. The descriptions are the server's own. Every one is annotated as read-only (`readOnlyHint: true`).
 
 | Tool | What it does |
 |---|---|
 | `list_countries` | Countries covered by eVoost Data, with their currency, territorial levels, official code lists (schemes) and how many datasets and territories each has. Call it first to learn what coverage exists. |
-| `list_datasets` | The public datasets, optionally for one country or topic (affordability, prices, costs, sales, financing, households, land, supply, population). Returns id, title, description, period, source and licence. Use describe_dataset for the columns. |
+| `list_datasets` | The public datasets, optionally for one country or topic (affordability, prices, costs, sales, financing, households, land, supply, population, employment, income). Returns id, title, description, period, source and licence. Use describe_dataset for the columns. |
 | `describe_dataset` | Everything about one dataset: columns with types and units, source and origin table, licence, period, coverage, when it was retrieved, how it was checked against the source, download links and how to cite it. |
 | `query` | Rows of a dataset filtered on its declared columns (no SQL). Operators: eq, ne, gt, gte, lt, lte, in, contains. Returns at most 1000 rows per call with the total, plus the source, licence and check of the dataset. Example: dataset es-appraised-value-municipalities, where [{column: "territory", op: "eq", value: "ES:ine:28079"}, {column: "year", op: "gte", value: 2020}]. |
 | `find_territory` | Looks up territories (municipalities, provinces, regions, countries) by name, ignoring accents and case, and returns their ids. Always call it before get_territory or compare_territories when you only have a name. |
 | `get_territory` | The latest figure of every measure in every dataset that covers a territory. Each figure carries its unit, period, source, licence and the date it was retrieved, and `coverage` when its period is not complete (a year with quarters: 2 is half a year), so a figure can be quoted with them. A territory can be a municipality, a province, a region or a country. |
-| `compare_territories` | The latest value of one measure for several territories of the same dataset, sorted from highest to lowest, each with its source. Only compares what the same dataset measures the same way. |
+| `get_housing_activity` | Permits, completions and new-home sales over the latest common twelve months and the preceding twelve, with six annual windows, the exact method and source evidence. Currently provinces covered by both Spanish monthly datasets only. These are different administrative events, not a sales funnel, stock or absorption. Choose up to two other provinces; they are not automatically equivalent markets. |
+| `get_households_and_completions` | Official household stocks and gross completion counts for an identical supported Spanish region or province. Complete calendar years only, endpoint status, annual history, exact source editions, interpretation limits and review conditions. Not a housing deficit, suppressed demand, purchasing power or a forecast. Municipalities are not supported; never substitute a parent territory without saying so. |
+| `compare_territories` | The latest value of one measure for distinct territories in the same country and at the same geographic level, from one dataset and with an identical period and coverage. Rejects missing figures and incompatible comparisons instead of silently ranking them. Source qualifiers remain attached. |
 | `get_definition` | The definitions and thresholds behind the indicators of a country (who the person is, which flat, which mortgage, the effort limits), each with the official source that sets it. A threshold applies only in its own country. |
 | `cite` | The citation line of a dataset in Spanish and English, with the attribution its publisher requires, its licence and the link to the original. Call it when a figure of a dataset is going to be quoted. |
 | `list_findings` | Findings published by eVoost Data, newest first: one sentence each, in Spanish and English, with the day it was published (`published`) and the last day it changed (`updated`), every figure behind it, the datasets it uses and what it does not say. The figures are recomputed from the datasets on every call. |
@@ -176,7 +194,7 @@ The server's own instructions to a model are short: start with `list_countries` 
 ## Findings
 
 <!-- BEGIN GENERATED: findings -->
-18 findings published. Each one, with its chart, how to read it and what it does not say, is at [data.evoost.ai/en/findings](https://data.evoost.ai/en/findings); the same list comes from the `list_findings` tool and from [`https://data.evoost.ai/api/v1/findings`](https://data.evoost.ai/api/v1/findings).
+19 findings published. Each one, with its chart, how to read it and what it does not say, is at [data.evoost.ai/en/findings](https://data.evoost.ai/en/findings); the same list comes from the `list_findings` tool and from [`https://data.evoost.ai/api/v1/findings`](https://data.evoost.ai/api/v1/findings).
 <!-- END GENERATED: findings -->
 
 ## How to connect
