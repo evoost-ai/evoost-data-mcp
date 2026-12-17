@@ -60,7 +60,7 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
     "source_updated": "2026-09-17",
     "checked": {"en": "Every value against the ministry's live file on 2026-12-02: 6,223 identical. In six cells of Q2 2013 the file carries the number 15 where there is no representative value; they are treated as no data. Each value is the exact mean of the quarters with data, rounded to one decimal; since version 1.0.1 a mean ending in 5 always rounds up, which moved 643 values by one tenth and changes no published figure"},
     "revision": {
-      "id": "adc6d7d70f14f5397a39bc1c3ff4aa2f5643e8d746f99cbcb51948ae5cfe41b4",
+      "id": "b553aee9eb9e4a018ac7a4b91df8b5fe360a08894135da579a389132183a42e5",
       "data_sha256": "777e9ae4a0f1307a474a3f9ea756c0a3f151f66d72b37070c3fa0996d241c287"
     }
   },
@@ -120,7 +120,7 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
 ## Datasets
 
 <!-- BEGIN GENERATED: datasets -->
-40 datasets, read from [`https://data.evoost.ai/api/v1/datasets`](https://data.evoost.ai/api/v1/datasets).
+41 datasets, read from [`https://data.evoost.ai/api/v1/datasets`](https://data.evoost.ai/api/v1/datasets).
 
 | Dataset | Title | Source | Period | Grain | Countries |
 |---|---|---|---|---|---|
@@ -152,6 +152,7 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
 | [`es-household-tenure-by-age`](https://data.evoost.ai/en/datasets/es-household-tenure-by-age) | Households that own or rent their home, by age, Spain, 2004–2025 | Instituto Nacional de Estadística (INE) | 2004–2025 | a country and a year | Spain |
 | [`es-urban-land-price`](https://data.evoost.ai/en/datasets/es-urban-land-price) | Price of urban land, Spain, 2004–2026 | Ministerio de Vivienda y Agenda Urbana (MIVAU) | 2004–2026 (2026: Q1–Q2) | a territory (country, region or province) and a year | Spain |
 | [`es-home-permits-and-completions-monthly`](https://data.evoost.ai/en/datasets/es-home-permits-and-completions-monthly) | Homes with a permit for new construction and homes completed by month, province and region, Spain, 1991–2026 | Ministerio de Transportes y Movilidad Sostenible | November 1991 to August 2026 | a territory (country, region or province) and a month | Spain |
+| [`es-declared-flat-rent-municipalities`](https://data.evoost.ai/en/datasets/es-declared-flat-rent-municipalities) | Declared flat rents by municipality, 2011–2024 | Ministerio de Vivienda y Agenda Urbana (MIVAU) | 2011–2024; Navarra from 2021, Gipuzkoa from 2022 and Álava and Bizkaia in 2024 only | a municipality and a year | Spain |
 | [`es-catalonia-signed-rent-municipalities`](https://data.evoost.ai/en/datasets/es-catalonia-signed-rent-municipalities) | Signed rent in Catalonia by municipality, 2005–2026 | Generalitat de Catalunya. Departament de Territori, Habitatge i Transició Ecològica | 2005–2026 for Catalonia and its provinces; 2007–2026 for municipalities (2026: January–June) | a territory (Catalonia, province or municipality) and a year | Spain |
 | [`es-catalonia-housing-starts-municipalities`](https://data.evoost.ai/en/datasets/es-catalonia-housing-starts-municipalities) | Homes started and completed in Catalonia by municipality, 1990–2025 | Generalitat de Catalunya. Departament de Territori, Habitatge i Transició Ecològica | 1990–2025 | a territory (Catalonia, province or municipality) and a year | Spain |
 | [`es-balearic-islands-planned-homes-municipalities`](https://data.evoost.ai/en/datasets/es-balearic-islands-planned-homes-municipalities) | Homes planned in development land, by municipality: Balearic Islands | Ministerio de Vivienda y Agenda Urbana (MIVAU) | Release of 26 November 2026. Each municipality's information reaches the day in its row: between December 2017 and December 2025 | a territory (province or municipality) | Spain |
