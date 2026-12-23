@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "evoost-data",
+  "version": "1.0.0",
+  "displayName": "eVoost Data",
+  "description": "Source-checked public housing statistics through anonymous, read-only MCP, with evidence-aware research guidance.",
+  "author": {
+    "name": "eVoost AI",
+    "url": "https://evoost.ai"
+  },
+  "homepage": "https://data.evoost.ai/en/developers/mcp",
+  "repository": "https://github.com/evoost-ai/evoost-data-mcp",
+  "license": "CC-BY-4.0",
+  "privacyPolicyUrl": "https://data.evoost.ai/en/privacy",
+  "termsOfServiceUrl": "https://data.evoost.ai/en/terms",
+  "keywords": ["housing", "real-estate", "open-data", "mcp", "statistics"]
+}
