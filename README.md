@@ -1,6 +1,6 @@
 # eVoost Data MCP server
 
-[eVoost Data](https://data.evoost.ai) is the open data portal of eVoost AI: official housing statistics and the indicators computed from them, with the source on every number. Its MCP server lets an AI assistant list the datasets, look up a place, query the rows and quote each figure with where it comes from. The server is remote, read-only and free, with no key and no sign-up. Coverage today is Spain, the Emirate of Abu Dhabi and Romania.
+[eVoost Data](https://data.evoost.ai) is the open data portal of eVoost AI: official housing statistics and the indicators computed from them, with the source on every number. Its MCP server lets an AI assistant list the datasets, look up a place, query the rows and quote each figure with where it comes from. The server is remote, read-only and free, with no key and no sign-up. Coverage is declared by the live catalogue: use `list_countries` before assuming a country or geographic level is covered.
 
 ```
 https://data.evoost.ai/mcp
@@ -121,7 +121,7 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
 ## Datasets
 
 <!-- BEGIN GENERATED: datasets -->
-51 datasets, read from [`https://data.evoost.ai/api/v1/datasets`](https://data.evoost.ai/api/v1/datasets).
+52 datasets, read from [`https://data.evoost.ai/api/v1/datasets`](https://data.evoost.ai/api/v1/datasets).
 
 | Dataset | Title | Source | Period | Grain | Countries |
 |---|---|---|---|---|---|
@@ -165,7 +165,8 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
 | [`es-catalonia-signed-rent-municipalities`](https://data.evoost.ai/en/datasets/es-catalonia-signed-rent-municipalities) | Signed rent in Catalonia by municipality, 2005–2026 | Generalitat de Catalunya. Departament de Territori, Habitatge i Transició Ecològica | 2005–2026 for Catalonia and its provinces; 2007–2026 for municipalities (2026: January–June) | a territory (Catalonia, province or municipality) and a year | Spain |
 | [`es-catalonia-housing-starts-municipalities`](https://data.evoost.ai/en/datasets/es-catalonia-housing-starts-municipalities) | Homes started and completed in Catalonia by municipality, 1990–2025 | Generalitat de Catalunya. Departament de Territori, Habitatge i Transició Ecològica | 1990–2025 | a territory (Catalonia, province or municipality) and a year | Spain |
 | [`es-balearic-islands-planned-homes-municipalities`](https://data.evoost.ai/en/datasets/es-balearic-islands-planned-homes-municipalities) | Homes planned in development land, by municipality: Balearic Islands | Ministerio de Vivienda y Agenda Urbana (MIVAU) | Release of 26 November 2026. Each municipality's information reaches the day in its row: between December 2017 and December 2025 | a territory (province or municipality) | Spain |
-| [`es-municipal-population`](https://data.evoost.ai/en/datasets/es-municipal-population) | Official population of every Spanish municipality, 2021–2026 | Instituto Nacional de Estadística (INE) | 1 January 2021 – 1 January 2026 | A municipality at 1 January | Spain |
+| [`es-municipal-population`](https://data.evoost.ai/en/datasets/es-municipal-population) | Official population by Spanish municipality, 1998–2026 | Instituto Nacional de Estadística (INE) | 1 January 1998 – 1 January 2026 | A municipality at 1 January | Spain |
+| [`es-municipal-home-transactions`](https://data.evoost.ai/en/datasets/es-municipal-home-transactions) | Home transactions by municipality, 2004–2026 | Ministerio de Vivienda y Agenda Urbana (MIVAU) | 2004 Q1 – 2026 Q3; latest quarter provisional, not a complete year | A municipality in a quarter | Spain |
 | [`es-planned-homes-municipalities`](https://data.evoost.ai/en/datasets/es-planned-homes-municipalities) | Homes planned in development land by municipality, Spain | Ministerio de Vivienda y Agenda Urbana (MIVAU) | Release of 26 November 2026; each row retains its own information date | A municipality in an SIU release | Spain |
 | [`es-balearic-islands-population-municipalities`](https://data.evoost.ai/en/datasets/es-balearic-islands-population-municipalities) | Official population by municipality, Balearic Islands, 2021–2026 | Instituto Nacional de Estadística (INE) | 1 January 2021 – 1 January 2026 | a territory (province or municipality) and a year | Spain |
 | [`es-balearic-islands-strategic-residential-projects`](https://data.evoost.ai/en/datasets/es-balearic-islands-strategic-residential-projects) | Strategic residential projects: homes each one provides for, Balearic Islands | Observatori de l'Habitatge de les Illes Balears (OHIB). Govern de les Illes Balears | Data updated by the observatory in 2026, read on 3 December 2026 | a project | Spain |
@@ -183,10 +184,11 @@ Each id links to the page of the dataset, with its columns, its source, what was
 ## Tools
 
 <!-- BEGIN GENERATED: tools -->
-25 tools, read from `tools/list`. The descriptions are the server's own. Every one is annotated as read-only (`readOnlyHint: true`).
+26 tools, read from `tools/list`. The descriptions are the server's own. Every one is annotated as read-only (`readOnlyHint: true`).
 
 | Tool | What it does |
 |---|---|
+| `screen_markets` | Interactive market discovery with a complete text fallback. Screens all Spanish provinces using endorsed new-build units, completions and registered new-home sales. Defaults to rising endorsements and falling new-home sales. Filters exact changes before stable sorting and pagination, excludes incompatible/missing geography explicitly, and compares up to three eligible provinces. Returns complete twelve-month windows, history, alternative explanations, source editions, immutable method, fixed/live report and export links. Reuse the returned editions and cutoff on follow-up queries. A signal is not commercial demand, absorption, risk or an investment recommendation. |
 | `list_regulations` | Same reviewed index as /regulations and GET /api/v1/regulations. Returns bilingual summaries, exact record IDs, jurisdiction, territorial exclusions, official sources, review dates and links. Only reviewed legislation is included; statistical country coverage does not imply regulatory coverage. Not a complete legal register, a list of open calls or legal advice. |
 | `get_regulation` | Same record as /regulations/{id} and GET /api/v1/regulations/{id}. Returns the bilingual reading, national and territorial scope, article-level official sources, publication/effective/consolidation/review dates, programme-specific conditions and immutable reading links. Distinguish the national framework from regional agreements and procedures. The effective date is not an open-call date. Not legal advice, planning compliance, available funding or a property's/person's eligibility. Review dates are independent of statistical editions. |
 | `get_flex_living_context` | Same report as /flex-living and GET /api/v1/flex-living. One Spanish tourist point: observed tourist-apartment occupancy calendar, mean stay, guest nights, capacity, original provisional flags and separately dated municipal housing context. Omit territory for a labelled Madrid example. The places field lists supported tourist points, not necessarily current observations. lastObservedOccupancyPeriod is the last non-null local occupancy month in the selected edition, or null; it never fills a missing selected month. Optional period selects an exact published month; editions pins all sources. INE warns against direct year comparisons: no annual growth, pooled seasonal forecast, flex occupancy, achieved flex rent or monthly-lease share is inferred. Returns explicit unmeasured operating indicators, method, immutable evidence and CSV links. Separate dated regulatoryContext explains RD 326/2026 (BOE): programme scope, permanent protection, minimum rental term and regional procedures, never grant eligibility. CSV is occupancy history, not the legal context. |
@@ -223,6 +225,32 @@ The server's own instructions to a model are short: start with `list_countries` 
 <!-- END GENERATED: findings -->
 
 ## How to connect
+
+### Portable plugin and research skill
+
+The root [`plugin.json`](plugin.json) and [`mcp.json`](mcp.json) form an
+[Agent Plugins 1.1.0](https://agent-plugins.org/specification) package for clients
+that implement that format. It configures the real remote, anonymous MCP
+connection and includes the [evidence-aware research skill](skills/evoost-data/SKILL.md).
+It requests no credentials, local executable, hook or write permission.
+This is not an assertion of approval in any app directory.
+
+For a skill-aware coding agent, install the official repository's skill:
+
+```sh
+npx skills add evoost-ai/evoost-data-mcp --skill evoost-data
+```
+
+Review the files before approving an installation. Availability in this repository
+does not prove that a third-party directory has indexed it.
+
+Dedicated documentation: [API](https://data.evoost.ai/en/developers/api),
+[MCP](https://data.evoost.ai/en/developers/mcp),
+[MCP Apps](https://data.evoost.ai/en/developers/mcp-apps),
+[quickstart](https://data.evoost.ai/en/developers/quickstart),
+and [capabilities](https://data.evoost.ai/api/v1/capabilities).
+The [official SDK and CLI repository](https://github.com/evoost-ai/evoost-data-sdk)
+tracks npm publication separately; no package is claimed published before it is.
 
 Every client needs the same three facts: the address is `https://data.evoost.ai/mcp`, the transport is Streamable HTTP and there is nothing to sign in to. What changes is where each one keeps them. The steps below were checked against each client's own documentation on 6 December 2026; the link under each one goes to the page they come from. The Claude Code, Gemini CLI and Codex commands were also run, and the first two reported the server as connected. Ready files are in [`examples/`](examples/).
 
@@ -469,7 +497,7 @@ curl -s "https://data.evoost.ai/api/v1/territories?q=Madrid"
 | Server | `evoost-data` (eVoost Data), version 1.0.0 |
 | Protocol versions | `2025-11-25`, `2025-06-18`, `2025-03-26` |
 | Capabilities | `tools`, `resources` |
-| Resources | [eVoost Data llms.txt](https://data.evoost.ai/llms.txt) |
+| Resources | [eVoost Data: discover markets](ui://evoost-data/market-screening-v1.html), [eVoost Data llms.txt](https://data.evoost.ai/llms.txt) |
 <!-- END GENERATED: server -->
 
 - **No authentication.** No key, no account, no OAuth; the first call works without credentials.
@@ -486,7 +514,10 @@ Limits of the open plan:
 - At most 1000 rows per `query` call (the maximum of `limit` in its input schema); the answer carries `total`, and `offset` pages through the rest.
 <!-- END GENERATED: limits -->
 
-The `RateLimit` headers of each answer say how many requests are left; beyond the limit the answer is 429 with `Retry-After`. The portal's [pricing page](https://data.evoost.ai/en/pricing) adds that the open plan has no bulk delivery and no service commitment, and that anything beyond it is agreed with eVoost.
+Origin, non-cacheable answers may include instance-local `RateLimit` headers.
+Shared CDN responses do not expose a cached counter as a live quota; the limit
+is best effort per client and origin instance, not an account-wide allowance.
+Beyond an enforced limit the answer is 429 with `Retry-After`. The portal's [pricing page](https://data.evoost.ai/en/pricing) adds that the open plan has no bulk delivery and no service commitment, and that anything beyond it is agreed with eVoost.
 
 More for developers and agents: the [developers page](https://data.evoost.ai/en/developers), the [guide for agents](https://data.evoost.ai/agents.md), [`llms.txt`](https://data.evoost.ai/llms.txt), the [server card](https://data.evoost.ai/.well-known/mcp/server-card.json) and the REST API at `https://data.evoost.ai/api/v1`.
 
@@ -533,6 +564,11 @@ The tables of datasets and tools, the count of findings, the example answer, the
 python3 scripts/update_readme.py
 ```
 
+The [integration workflow](.github/workflows/integration.yml) runs
+`python3 -m unittest discover -s scripts -p 'test_*.py'` on pull requests and
+pushes. It connects using the packaged configuration without credentials and
+checks the skill's actual tools against the live, read-only server.
+
 ## En español
 
 [eVoost Data](https://data.evoost.ai/es) es el portal de datos abiertos de eVoost AI: estadística oficial de vivienda y los indicadores calculados con ella, con la fuente en cada cifra. Su servidor MCP permite que un asistente de IA liste los conjuntos de datos, busque un territorio, consulte las filas y cite cada cifra con su unidad, su periodo, su fuente y su licencia. Es remoto, de solo lectura y gratis, sin clave y sin registro. Hoy cubre España, el emirato de Abu Dabi y Rumanía.
@@ -542,6 +578,10 @@ https://data.evoost.ai/mcp
 ```
 
 Este repositorio es la guía del servidor, no su código. Las tablas de [conjuntos de datos](#datasets) y de [herramientas](#tools) de arriba se generan cada día a partir del servidor.
+Incluye un plugin portátil y una [skill de investigación](skills/evoost-data/SKILL.md)
+con reglas para resolver territorios, conservar ediciones y citar cifras sin
+inventar datos. Las instrucciones de cada cliente siguen siendo válidas; publicar
+estos ficheros no significa haber sido aprobado en su directorio de apps. Las tablas de [conjuntos de datos](#datasets) y de [herramientas](#tools) de arriba se generan cada día a partir del servidor.
 
 Cómo conectarlo. En todos los casos hacen falta los mismos tres datos: la dirección, el transporte Streamable HTTP y ningún inicio de sesión.
 

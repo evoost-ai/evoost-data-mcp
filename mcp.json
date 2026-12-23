@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
+  "mcpServers": {
+    "evoost-data": {
+      "type": "streamable-http",
+      "url": "https://data.evoost.ai/mcp"
+    }
+  }
+}
