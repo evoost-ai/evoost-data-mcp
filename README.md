@@ -60,6 +60,15 @@ The answer starts with one line of text, «2 of 22 rows from es-appraised-value-
     "last_checked": "2026-12-21",
     "source_updated": "2026-09-17",
     "checked": {"en": "On 2026-12-21, all 24,861 quarterly appraisals in the shared catalogue exactly match the ministry's workbook. They produce 6,395 annual means using decimal half-up rounding to one decimal. Adds 172 rows for 23 municipalities without changing any of the previous 6,223 rows. Cells marked n.r and the Q2 2013 artefact 15 are not representative values. An index without a 2007 baseline stays blank."},
+    "verification": {
+      "status": "recorded",
+      "last_checked": "2026-12-21",
+      "source_last_updated": "2026-09-17",
+      "source_terms_checked": "2026-12-16",
+      "next_expected_update": null,
+      "freshness": "unknown",
+      "comparison_limit": null
+    },
     "revision": {
       "id": "fde82b4aeff3e91448a4a2e7db2ddfb5c484613c7e5a3fef660829294c79d417",
       "data_sha256": "97c9b881a760d65665ef3a5393f7801dd4598f13142d04d7c03393fab39d3da1"
@@ -189,7 +198,7 @@ Each id links to the page of the dataset, with its columns, its source, what was
 ## Tools
 
 <!-- BEGIN GENERATED: tools -->
-26 tools, read from `tools/list`. The descriptions are the server's own. Every one is annotated as read-only (`readOnlyHint: true`).
+29 tools, read from `tools/list`. The descriptions are the server's own. Every one is annotated as read-only (`readOnlyHint: true`).
 
 | Tool | What it does |
 |---|---|
@@ -217,7 +226,10 @@ Each id links to the page of the dataset, with its columns, its source, what was
 | `get_households_and_completions` | Official household stocks and gross completion counts for an identical supported Spanish region or province. Complete calendar years only, endpoint status, annual history, exact source editions, interpretation limits and review conditions. Not a housing deficit, suppressed demand, purchasing power or a forecast. Municipalities are not supported; never substitute a parent territory without saying so. |
 | `compare_territories` | The latest value of one measure for distinct territories in the same country and at the same geographic level, from one dataset and with an identical period and coverage. Rejects missing figures and incompatible comparisons instead of silently ranking them. Source qualifiers remain attached. |
 | `get_definition` | The definitions and thresholds behind the indicators of a country (who the person is, which flat, which mortgage, the effort limits), each with the official source that sets it. A threshold applies only in its own country. |
-| `cite` | The citation line of a dataset in Spanish and English, with the attribution its publisher requires, its licence and the link to the original. Call it when a figure of a dataset is going to be quoted. |
+| `cite` | Text, APA and BibTeX citations in Spanish and English with an explicit access date and exact edition, the publisher's required attribution, licence, original source and recorded verification dates. A missing check date is null, never retrieval; a recorded check is not live monitoring. Call it when quoting a figure. |
+| `get_dataset_quality` | Numeric validity, nulls, zeros, units and observed ranges in the served edition. Not publisher certification or an invented statistical outlier score. |
+| `get_dataset_history` | Retained evidence editions and related correction notices. Retrieval is not the publisher's revision publication date; this is not the publisher's complete changelog. |
+| `get_status` | Served catalogue gaps, recorded pending source updates and anonymous read-only usage limits. Not live source or uptime monitoring; no SLA. |
 | `list_findings` | Findings published by eVoost Data, newest first: one sentence each, in Spanish and English, with the day it was published (`published`) and the last day it changed (`updated`), every figure behind it, the datasets it uses and what it does not say. The figures are recomputed from the datasets on every call. |
 <!-- END GENERATED: tools -->
 
